@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anhnh.design: products that actually work</title>
+<meta name="description" content="I build and ship products that actually work, for users and for the business. EzE and TETRAVANIA: Block Survivors.">
+<meta property="og:title" content="I build and ship products that actually work">
+<meta property="og:description" content="For users and for the business. EzE and TETRAVANIA: Block Survivors.">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/eze/icon.png">
+<style>
+  @font-face {
+    font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("assets/fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+  }
+
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f5f1;
+    --ink: #141412;
+    --ink-2: #6b6a64;
+    --line: #e4e2db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0e0d; --ink: #f1f0ec; --ink-2: #9a9890; --line: #262624; }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(64px, 12vh, 140px) 24px 72px;
+  }
+
+  h1 {
+    margin: 0 0 clamp(48px, 8vh, 88px);
+    max-width: 17ch;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: clamp(36px, 6.2vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--ink-2); }
+
+  /* Product blocks */
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0; padding: 0; list-style: none;
+  }
+
+  .app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: clamp(520px, 62vw, 640px);
+    padding: 32px 32px 0;
+    border-radius: 28px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--c-ink);
+    background: var(--c-bg);
+    isolation: isolate;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
+  }
+  .app:hover { transform: translateY(-4px); box-shadow: 0 28px 60px -24px var(--c-shadow); }
+  .app:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+  .app-head { display: flex; align-items: center; gap: 14px; padding-right: 60px; }
+  .app-icon {
+    width: 56px; height: 56px; border-radius: 14px; flex: none;
+    box-shadow: 0 0 0 1px var(--c-ring), 0 6px 16px -6px var(--c-shadow);
+  }
+  .app-name { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  .app-kind { margin: 4px 0 0; font-size: 14px; color: var(--c-ink-2); }
+
+  .app-pitch {
+    margin: 28px 0 0;
+    max-width: 22ch;
+    font-size: clamp(24px, 2.6vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+  }
+
+  .app-cta {
+    position: absolute; top: 32px; right: 32px;
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--c-cta); color: var(--c-on-cta);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .app:hover .app-cta { transform: rotate(-45deg); }
+  .app-cta svg { width: 18px; height: 18px; }
+
+  .app-phone {
+    position: absolute;
+    left: 50%; bottom: 0;
+    width: min(58%, 290px);
+    transform: translate(-50%, 30%);
+    border-radius: 40px 40px 0 0;
+    padding: 10px 10px 0;
+    background: var(--c-frame);
+    box-shadow: 0 30px 70px -20px var(--c-shadow);
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .app:hover .app-phone { transform: translate(-50%, 24%); }
+  .app-phone img { display: block; width: 100%; height: auto; border-radius: 31px 31px 0 0; }
+
+  /* EzE: fresh lime, light */
+  .eze {
+    --c-bg: radial-gradient(120% 90% at 50% 100%, #c3e9a2 0%, #ddf3c9 45%, #f4fbec 100%);
+    --c-ink: #10140d; --c-ink-2: #4a5444;
+    --c-cta: #163300; --c-on-cta: #9fe870;
+    --c-ring: rgba(22, 51, 0, .08); --c-shadow: rgba(30, 60, 10, .35);
+    --c-frame: #121412;
+  }
+
+  /* TETRAVANIA: night, pixel accents */
+  .tetra {
+    --c-bg:
+      radial-gradient(90% 70% at 50% 105%, rgba(139, 92, 246, .45) 0%, transparent 70%),
+      radial-gradient(60% 40% at 85% 10%, rgba(34, 211, 238, .16) 0%, transparent 70%),
+      #060914;
+    --c-ink: #f4f3ff; --c-ink-2: #a7a9c9;
+    --c-cta: #22d3ee; --c-on-cta: #060914;
+    --c-ring: rgba(255, 255, 255, .12); --c-shadow: rgba(110, 60, 255, .55);
+    --c-frame: #1b1d2e;
+  }
+  .tetra .app-name {
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: 16px; font-weight: 400; letter-spacing: .02em; line-height: 1.4;
+  }
+  .tetra .app-icon { image-rendering: pixelated; }
+  .tetra::before {           /* faint grid like the game board */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  }
+  .tetra .accent { color: #fde047; }
+
+  @media (max-width: 760px) {
+    .apps { grid-template-columns: minmax(0, 1fr); }
+    .app { height: 520px; padding: 26px 26px 0; border-radius: 24px; }
+    .app-cta { top: 26px; right: 26px; }
+    .app-phone { width: min(66%, 270px); transform: translate(-50%, 26%); }
+    .app:hover .app-phone { transform: translate(-50%, 22%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app, .app-cta, .app-phone { transition: none; }
+    .app:hover { transform: none; }
+    .app:hover .app-cta { transform: none; }
+    .app:hover .app-phone { transform: translate(-50%, 30%); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>I build and ship products that actually work, <span>for users and for the business.</span></h1>
+
+  <ul class="apps">
+    <li>
+      <a class="app eze" href="/eze/en/" aria-label="EzE: open the landing page">
+        <div class="app-head">
+          <img class="app-icon" src="assets/eze/icon.png" alt="" width="56" height="56">
+          <div>
+            <h2 class="app-name">EzE</h2>
+            <p class="app-kind">Expense tracker · iPhone</p>
+          </div>
+        </div>
+        <p class="app-pitch">One press of the Action Button. Spending logged.</p>
+        <span class="app-cta" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <div class="app-phone">
+          <img src="assets/eze/screen.jpg" alt="EzE logging a 128,000 VND transfer straight from the bank's success screen" width="506" height="1100" loading="lazy">
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="app tetra" href="/tetravania/" aria-label="TETRAVANIA: Block Survivors: open the landing page">
+        <div class="app-head">
+          <img class="app-icon" src="assets/tetravania/icon.webp" alt="" width="56" height="56">
+          <div>
+            <h2 class="app-name">TETRAVANIA</h2>
+            <p class="app-kind">Block-stacking roguelite · iPhone &amp; iPad</p>
+          </div>
+        </div>
+        <p class="app-pitch">Blocks fall. Blocks chase. <span class="accent">You survive.</span></p>
+        <span class="app-cta" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <div class="app-phone">
+          <img src="assets/tetravania/screen.webp" alt="TETRAVANIA title screen with the pixel hero cast" width="540" height="1169" loading="lazy">
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
